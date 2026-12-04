@@ -13,7 +13,6 @@ Mention systems look deceptively simple from the outside. A user types `@` follo
 
 In a well-built system these three representations describe the exact same identity. In the target application I was testing, they did not have to. The endpoint that creates a post accepted the rendered mention markup and the notification recipient list as two separate, independently client-controlled inputs, and it never reconciled them. That gap allowed a standard low-privilege member to make a notification arrive at a user who was not visibly mentioned, to point a displayed mention at a different profile, and to trigger fully formed notifications from posts that contained no visible content at all.
 
-This article documents the investigation: how the normal mention workflow behaves, where the server's trust assumptions broke down, how the behavior was reproduced and validated, and how the underlying weakness can be fixed. Two behaviors were reproduced directly. A third — cross-organization mention — is included because it underpins the title, but it is explicitly marked as **not yet reproduced** and must be confirmed before publication. The finding is best classified as a broken access control / cross-field consistency problem rather than a memory-safety or injection issue: the security boundary being bypassed is the platform's own mention and notification authorization model.
 
 ## Understanding the Application Behavior
 

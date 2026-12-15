@@ -7,6 +7,48 @@ image:
   path: /assets/tapjacking/cover.png
 ---
 
+## What is Tapjacking in Android?
+
+Tapjacking is a form of UI redressing, the mobile counterpart of web clickjacking. At a technical level, it exploits the gap between three things: the interface the user sees, the control the touch reaches, and the app that processes it.
+
+An overlay is a window drawn above another app's content. Apps holding the `SYSTEM_ALERT_WINDOW` permission (shown to users as "Display over other apps") can create one. A malicious app can use an overlay to change what the user sees or, in some configurations, let touches fall through to the app underneath.
+
+Consider a user shown a harmless "Continue" prompt. Beneath it, a sensitive button in another app sits at the same position. If the overlay passes through and no protection rejects the event, the tap reaches that button. Unlike an accidental touch, this mismatch is engineered to change what the user's choice means.
+
+### Why is Tapjacking a Security Risk for Android Apps?
+
+Tapjacking does not require compromising the target app. Its code, storage, and network traffic can stay intact. The risk comes from the app correctly processing an input the user gave under false pretences. The impact therefore depends on what the tapped control does.
+
+**Unauthorized user actions.** Permission prompts, settings toggles, and confirmation buttons are common targets. By hiding or reframing one, an attacker can induce a tap the user would otherwise refuse. A user who thinks they are closing an advertisement might instead enable a setting that weakens their protection. To the app, the action looks user-authorized because a real touch event occurred.
+
+**Sensitive data exposure.** Tapjacking cannot read another app's protected data by itself. Exposure happens indirectly when the induced tap grants access that something else later uses. A deceived user might allow access to contacts, files, or location, or disable a privacy setting. The impact depends on the access granted and any additional weaknesses in the chain.
+
+**Financial and account risks.** Banking, payment, fintech, and account management workflows face direct consequences. A deceptive screen could lead a user to confirm a transfer, add a payee, approve a new device, or disable a security alert. In a well-designed app, one tap rarely completes such an action alone. Server-side authorization, step-up authentication, and transaction verification can limit damage, but the UI deception remains the entry point.
+
+### How Does Tapjacking Work?
+
+A tapjacking attack follows a touch from the screen to the app that handles it:
+
+1. The attacker prepares a malicious app with a deceptive interface.
+2. The app displays content over the target workflow or positions an activity around it.
+3. The user sees the misleading interface while the legitimate app runs underneath.
+4. The user taps a sensitive area or chooses an action they have misread.
+5. The target app processes the touch unless a platform or app-level protection rejects it.
+
+#### Full-Occlusion Tapjacking
+
+In full occlusion, the overlay covers the exact spot the user touches and the user sees only the attacker's content there. The overlay is configured as non-touchable, so the touch passes through to the hidden control. Android 12 (API level 31) blocks such pass-through touches from untrusted overlays by default. System alert windows with a combined opacity of 0.8 or less remain an exception. Obscured-touch filtering adds an app-level check for the same scenario.
+
+#### Partial-Occlusion Tapjacking
+
+In partial occlusion, the sensitive button remains visible and receives the touch directly. The overlay covers other parts of the window, such as the title, warning text, or amount. The user taps the real control but reads the attacker's context around it. Because the touched spot is not covered, standard filtering does not reject the event, so this case needs separate handling and testing.
+
+#### Malicious Overlays and Deceptive UI
+
+Overlays can display fake instructions, place misleading labels over buttons, imitate system dialogs, or hide warnings. Holding the overlay permission is not evidence of malice, though. Screen dimmers, chat bubbles, and navigation apps draw over other apps for legitimate reasons. Abusive overlays differ because they misrepresent another app's controls.
+
+Not every technique needs `SYSTEM_ALERT_WINDOW`. Activity-based attacks launch activities instead of drawing overlay windows. The animation-driven technique covered in this post is that activity-based variant: it launches a real target activity behind a deceptive transition animation.
+
 ## Overview
 
 I reproduced a public animation-driven tapjacking proof of concept in a controlled Android emulator lab, then extended it into a two-app lab PoC to validate the same primitive across app boundaries. The issue is a UI trust failure: a malicious app launches a sensitive target activity with a custom animation that makes the target nearly invisible while it still accepts touch input. The user thinks they are tapping the attacker's UI, but the tap is delivered to the hidden sensitive UI.

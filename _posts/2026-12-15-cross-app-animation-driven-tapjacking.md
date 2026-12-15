@@ -123,9 +123,17 @@ startActivity(intent, options.toBundle());
 
 The mechanism is identical: custom animation + lure alignment + tap during the transition window. Only the target changes (another app activity instead of a system permission prompt).
 
-![Victim app before the sensitive action](/assets/tapjacking/victim_app_before.png)
+### Before user click
 
-![Victim app after the sensitive action](/assets/tapjacking/victim_app_after.png)
+The victim app shows the sensitive confirmation screen and waits for user action.
+
+![Victim app before user click](/assets/tapjacking/victim_app_before.png)
+
+### After user click
+
+When the tap lands on the hidden victim control during the animation window, the sensitive action is confirmed.
+
+![Victim app after user click](/assets/tapjacking/victim_app_after.png)
 
 ## Lab Confirmation
 

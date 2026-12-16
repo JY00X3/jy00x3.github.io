@@ -41,36 +41,42 @@ layout: default
       </div>
     </div>
     <div class="areas-grid">
-      <article class="area-card">
+      <a class="area-card area-card-link" href="{{ '/research/web-api-security/' | relative_url }}">
         <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M3 12h18M12 4c2.5 2.5 4 5 4 8s-1.5 5.5-4 8c-2.5-2.5-4-5-4-8s1.5-5.5 4-8Z"/></svg></div>
         <h3 class="area-title">Web Application Security</h3>
         <p class="area-desc">Real-world web flaws, logic weaknesses, and exploit paths across modern applications.</p>
-      </article>
-      <article class="area-card">
+        <span class="area-count">Explore section</span>
+      </a>
+      <a class="area-card area-card-link" href="{{ '/research/mobile-security/' | relative_url }}">
         <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 17h4"/></svg></div>
         <h3 class="area-title">Mobile Application Security</h3>
         <p class="area-desc">Static and dynamic testing of mobile apps, insecure storage, and runtime behavior.</p>
-      </article>
-      <article class="area-card">
+        <span class="area-count">Explore section</span>
+      </a>
+      <a class="area-card area-card-link" href="{{ '/research/mobile-security/' | relative_url }}">
         <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 8a4 4 0 1 1 8 0v1l1 2v2h-2l-1 1v3l-2 2-2-2v-3l-1-1H6v-2l1-2V8Z"/></svg></div>
         <h3 class="area-title">Android Security</h3>
         <p class="area-desc">Android reverse engineering, hooking, component abuse, and protection bypass research.</p>
-      </article>
-      <article class="area-card">
+        <span class="area-count">Explore section</span>
+      </a>
+      <a class="area-card area-card-link" href="{{ '/research/web-api-security/' | relative_url }}">
         <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 7 4 12l4 5M16 7l4 5-4 5M13 6l-2 12"/></svg></div>
         <h3 class="area-title">API Security</h3>
         <p class="area-desc">API attack surface analysis, authorization testing, and backend trust boundary failures.</p>
-      </article>
-      <article class="area-card">
+        <span class="area-count">Explore section</span>
+      </a>
+      <a class="area-card area-card-link" href="{{ '/research/web-api-security/' | relative_url }}">
         <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M12 14v2"/></svg></div>
         <h3 class="area-title">Broken Access Control</h3>
         <p class="area-desc">Privilege boundaries, IDOR patterns, and cross-tenant authorization weaknesses.</p>
-      </article>
-      <article class="area-card">
+        <span class="area-count">Explore section</span>
+      </a>
+      <a class="area-card area-card-link" href="{{ '/research/bug-bounty/' | relative_url }}">
         <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3 5 9h4l-1 6 7-8h-4l2-4H9Z"/></svg></div>
         <h3 class="area-title">Business Logic Vulnerabilities</h3>
         <p class="area-desc">Abusing flawed workflows, state assumptions, and trust models in real products.</p>
-      </article>
+        <span class="area-count">Explore section</span>
+      </a>
     </div>
   </div>
 </section>
@@ -83,7 +89,10 @@ layout: default
         <h2 class="section-title">Selected writeups</h2>
         <p class="section-lead">Technical findings and research notes, documented with evidence and reproduction steps.</p>
       </div>
-      <p class="section-count"><span class="count-dot" aria-hidden="true"></span>{{ site.posts | size }} published</p>
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+        <p class="section-count"><span class="count-dot" aria-hidden="true"></span>{{ site.posts | size }} published</p>
+        <a class="btn btn-ghost btn-sm" href="{{ '/research/' | relative_url }}">All sections</a>
+      </div>
     </div>
 
     <div class="card-grid">

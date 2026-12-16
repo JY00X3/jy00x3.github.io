@@ -1,4 +1,4 @@
-﻿/* ==========================================
+/* ==========================================
    jy00x3 Design System
    Offensive Security Research Publication
    ========================================== */
@@ -472,3 +472,18 @@ input { font: inherit; color: inherit; }
 .prose h3:hover .heading-anchor { opacity: 1; }
 .post-meta-item { white-space: nowrap; }
 @media (max-width: 720px) { .post-meta-item { white-space: normal; } }
+
+/* Research section pages */
+.section-meta-row { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:18px; }
+.empty-state {
+  padding: 34px 28px; background: var(--bg-secondary); border: 1px solid var(--border-color);
+  border-radius: var(--radius); max-width: 720px;
+}
+.empty-state-title { font-family: var(--font-heading); font-size: 1.2rem; color: #F0F6FC; margin-bottom: 10px; font-weight: 700; }
+.empty-state-text { color: var(--text-secondary); line-height: 1.85; }
+.area-card-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+.area-count {
+  margin-top: 16px; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.1em;
+  color: #7F93A8; text-transform: uppercase;
+}
+.area-card-link:hover .area-count { color: var(--accent-primary); }

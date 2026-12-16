@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Animation-Driven Tapjacking on Android: How a Custom Activity Transition Can Hijack User Intent"
 date: 2026-12-15
 categories: [Bug Bounty, Mobile, Android Security]

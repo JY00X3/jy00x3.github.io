@@ -1,7 +1,8 @@
 ---
 title: "Hack The Box: NanoCorp Walkthrough"
 date: 2026-03-12
-categories: ["HackTheBox", "Active Directory", "Windows"]
+categories:
+  - HTB
 tags: ["walkthrough", "windows", "active directory", "hard"]
 image:
   path: /assets/nanocorp/cover.png

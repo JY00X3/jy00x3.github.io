@@ -1,7 +1,8 @@
 ---
 title: "The Nested Archive Nightmare — A Four-Layer OSINT Deep Dive"
 date: 2025-11-30
-categories: [CTF, OSINT]
+categories:
+  - CTF
 tags: [osint, geolocation, wikipedia, md5, nested-archives]
 image:
   path: /assets/nasted_archive/4.png

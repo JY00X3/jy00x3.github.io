@@ -13,10 +13,11 @@
 
     <nav class="site-nav" id="site-nav" aria-label="Primary">
       <a class="nav-link{% if page.url == '/' %} is-active{% endif %}" href="{{ '/' | relative_url }}">Home</a>
-      <a class="nav-link{% if page.url contains '/research' %} is-active{% endif %}" href="{{ '/research/' | relative_url }}">Research</a>
-      <a class="nav-link" href="{{ '/#writeups' | relative_url }}">Writeups</a>
+      <a class="nav-link{% if page.url == '/research/bug-bounty/' %} is-active{% endif %}" href="{{ '/research/bug-bounty/' | relative_url }}">Bug Bounty</a>
+      <a class="nav-link{% if page.url == '/research/mobile-security/' %} is-active{% endif %}" href="{{ '/research/mobile-security/' | relative_url }}">Mobile Security</a>
+      <a class="nav-link{% if page.url == '/research/htb/' %} is-active{% endif %}" href="{{ '/research/htb/' | relative_url }}">HTB</a>
+      <a class="nav-link{% if page.url == '/research/ctf/' %} is-active{% endif %}" href="{{ '/research/ctf/' | relative_url }}">CTF</a>
       <a class="nav-link{% if page.url == '/about/' %} is-active{% endif %}" href="{{ '/about/' | relative_url }}">About</a>
-      <a class="nav-link" href="{{ '/#contact' | relative_url }}">Contact</a>
     </nav>
   </div>
 </header>

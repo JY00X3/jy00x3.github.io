@@ -1,7 +1,8 @@
 ---
 title: "From a Race Condition to PII Exposure"
 date: 2026-08-04
-categories: [Bug Bounty, Web, API Security, Business Logic]
+categories:
+  - Bug Bounty
 tags: [race-condition, turbo-intruder, api, bola, idor, access-control, business-logic, legacy-api]
 image:
   path: /assets/PII/cover.jpg

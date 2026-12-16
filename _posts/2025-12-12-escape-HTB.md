@@ -1,7 +1,8 @@
 ---
 title: "Hack The Box: Escape Walkthrough"
 date: 2025-12-12 
-categories: [HackTheBox, Active Directory, Windows]
+categories:
+  - HTB
 tags: [walkthrough, windows, mssql, adcs, esc1, active-directory, medium]
 image:
   path: /assets/sequal/cover.png

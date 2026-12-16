@@ -4,18 +4,23 @@
 {% assign cats = post.categories | join: " " | downcase %}
 {% assign tags = post.tags | join: " " | downcase %}
 {% assign hay = cats | append: " " | append: tags %}
-{% if hay contains "android" or hay contains "mobile" %}
+{% assign primary = post.categories | first | default: "Research" %}
+{% if primary == "Bug Bounty" %}
+  {% assign cat_label = "BUG BOUNTY" %}
+{% elsif primary == "Mobile Security" %}
   {% assign cat_label = "MOBILE SECURITY" %}
-{% elsif hay contains "access control" or hay contains "idor" or hay contains "broken-access" or hay contains "broken access" %}
-  {% assign cat_label = "ACCESS CONTROL" %}
-{% elsif hay contains "api" %}
-  {% assign cat_label = "API SECURITY" %}
-{% elsif hay contains "business-logic" or hay contains "business logic" %}
-  {% assign cat_label = "BUSINESS LOGIC" %}
-{% elsif hay contains "web" or hay contains "xss" or hay contains "sqli" or hay contains "ssrf" or hay contains "injection" %}
-  {% assign cat_label = "WEB SECURITY" %}
+{% elsif primary == "HTB" or primary == "HackTheBox" %}
+  {% assign cat_label = "HTB" %}
+{% elsif primary == "CTF" %}
+  {% assign cat_label = "CTF" %}
+{% elsif hay contains "android" or hay contains "mobile" %}
+  {% assign cat_label = "MOBILE SECURITY" %}
+{% elsif hay contains "ctf" %}
+  {% assign cat_label = "CTF" %}
+{% elsif hay contains "htb" or hay contains "hackthebox" %}
+  {% assign cat_label = "HTB" %}
 {% else %}
-  {% assign cat_label = post.categories | first | default: "RESEARCH" | upcase %}
+  {% assign cat_label = primary | upcase %}
 {% endif %}
 <a class="research-card" href="{{ post.url | relative_url }}">
   <div class="card-top">

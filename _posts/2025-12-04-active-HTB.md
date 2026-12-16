@@ -1,7 +1,8 @@
 ---
 title: "Hack The Box: Active Walkthrough"
 date: 2025-12-04
-categories: [HackTheBox, Active Directory, Windows]
+categories:
+  - HTB
 tags: [walkthrough, windows, active directory, easy, kerberos, gpp]
 image:
   path: /assets/active/cover.png

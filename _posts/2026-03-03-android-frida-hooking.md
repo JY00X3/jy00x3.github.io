@@ -3,8 +3,6 @@ title: "Hooking Walkthrough"
 date: 2026-03-03 
 categories:
   - Mobile Security
-  - Android
-  - Reverse Engineering
 tags: [android, frida, hooking, game-hacking, reverse-engineering, dynamic-analysis]
 image:
   path: /assets/Hooking/4.png

@@ -3,8 +3,6 @@ title: "Root Detection Bypass Walkthrough"
 date: 2026-03-03
 categories:
   - Mobile Security
-  - Android
-  - Reverse Engineering
 tags: [android, frida, hooking, root-bypass, reverse-engineering, dynamic-analysis]
 image:
   path: /assets/ROOTDETECTION/1.png

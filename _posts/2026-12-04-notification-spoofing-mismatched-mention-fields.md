@@ -1,7 +1,8 @@
 ---
 title: "When Mentions Lie: Breaking Cross-Organization Trust Through Notification Logic Flaws"
 date: 2026-12-04
-categories: [Bug Bounty, Web, API Security, Broken Access Control]
+categories:
+  - Bug Bounty
 tags: [broken-access-control, notification-spoofing, cross-tenant, api-security, input-validation, business-logic, cwe-863]
 image:
   path: /assets/mention-spoofing/cover.png

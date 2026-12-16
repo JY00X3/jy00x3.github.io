@@ -1,7 +1,8 @@
 ---
 title: "Hack The Box: timelapse Walkthrough"
 date: 2025-12-05
-categories: [HackTheBox, Active Directory, Windows]
+categories:
+  - HTB
 tags: [htb, active-directory, windows, smb, laps, winrm]
 image:
   path: /assets/timelapse/cover.png

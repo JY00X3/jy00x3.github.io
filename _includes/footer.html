@@ -3,7 +3,7 @@
     <div class="footer-brand">
       <div class="footer-wordmark"><span class="brand-mark small" aria-hidden="true"></span><span>{{ site.title }}</span></div>
       <p class="footer-tagline">{{ site.tagline | upcase }}</p>
-      <p class="footer-copy">Offensive security research notes and writeups. Focused on web, mobile, Android, and API security.</p>
+      <p class="footer-copy">Offensive security research notes and writeups. Focused on bug bounty, mobile security, HTB, and CTF.</p>
       <p class="footer-note">&copy; {{ 'now' | date: '%Y' }} {{ site.title }}. Built with Jekyll.</p>
     </div>
     <div class="footer-cols">
@@ -11,8 +11,10 @@
         <p class="footer-label">Navigation</p>
         <ul class="footer-links">
           <li><a href="{{ '/' | relative_url }}">Home</a></li>
-          <li><a href="{{ '/research/' | relative_url }}">Research</a></li>
-          <li><a href="{{ '/#writeups' | relative_url }}">Writeups</a></li>
+          <li><a href="{{ '/research/bug-bounty/' | relative_url }}">Bug Bounty</a></li>
+          <li><a href="{{ '/research/mobile-security/' | relative_url }}">Mobile Security</a></li>
+          <li><a href="{{ '/research/htb/' | relative_url }}">HTB</a></li>
+          <li><a href="{{ '/research/ctf/' | relative_url }}">CTF</a></li>
           <li><a href="{{ '/about/' | relative_url }}">About</a></li>
         </ul>
       </div>

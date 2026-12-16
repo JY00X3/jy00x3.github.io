@@ -1,7 +1,8 @@
 ---
 title: "Hack The Box: Intelligence Walkthrough"
 date: 2025-12-30
-categories: [HackTheBox, Active Directory, Windows]
+categories:
+  - HTB
 tags: [walkthrough, windows, active directory, medium]
 image:
   path: /assets/intel/image.png

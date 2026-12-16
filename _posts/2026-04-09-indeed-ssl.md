@@ -3,8 +3,6 @@ title: "SSL Pinning Bypass Walkthrough"
 date: 2026-04-09
 categories:
   - Mobile Security
-  - Android
-  - Reverse Engineering
 tags: [android, ssl-pinning, apktool, mitm, burpsuite, network-security, reverse-engineering, static-analysis]
 image:
   path: /assets/indeed/cover.png

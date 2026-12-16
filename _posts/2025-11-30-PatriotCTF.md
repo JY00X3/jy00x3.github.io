@@ -1,7 +1,8 @@
 ---
 title: "PatriotCTF 2025 — Where’s Legally Distinct Waldo (OSINT Challenge 3)"
 date: 2025-11-30
-categories: [CTF, OSINT]
+categories:
+  - CTF
 tags: [osint, geolocation, patriotctf, gmu]
 image:
   path: /assets/patrioctf/image.png

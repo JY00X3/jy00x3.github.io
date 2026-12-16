@@ -1,7 +1,8 @@
 ---
 title: "Hack The Box: DarkZero Walkthrough"
 date: 2026-03-30
-categories: ["HackTheBox", "Active Directory", "Windows"]
+categories:
+  - HTB
 tags: ["walkthrough", "windows", "active directory", "mssql", "linked-server"]
 image:
   path: /assets/darkzero/cover.png

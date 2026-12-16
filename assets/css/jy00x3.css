@@ -384,6 +384,53 @@ input { font: inherit; color: inherit; }
 .prose blockquote.callout-info    { --callout: var(--accent-secondary); background: rgba(0,217,255,0.04); }
 .prose blockquote.callout-success { --callout: var(--accent-primary); background: rgba(0,245,160,0.04); }
 
+
+/* ---------- Research Areas ---------- */
+.areas-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.area-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  min-width: 0;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+.area-card-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+.area-card:hover { border-color: rgba(0,245,160,0.28); background: #101A2A; transform: translateY(-2px); }
+.area-icon {
+  width: 44px;
+  height: 44px;
+  max-width: 44px;
+  max-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(0,245,160,0.2);
+  background: rgba(0,245,160,0.06);
+  color: var(--accent-primary);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.area-icon svg,
+.area-icon img {
+  width: 20px;
+  height: 20px;
+  max-width: 20px;
+  max-height: 20px;
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.area-title { font-size: 1.2rem; margin: 0 0 10px; color: #F0F6FC; line-height: 1.3; }
+.area-desc { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.75; margin: 0; flex: 1; }
+.area-count {
+  margin-top: 18px; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.1em;
+  color: #7F93A8; text-transform: uppercase;
+}
+.area-card-link:hover .area-count { color: var(--accent-primary); }
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -481,9 +528,3 @@ input { font: inherit; color: inherit; }
 }
 .empty-state-title { font-family: var(--font-heading); font-size: 1.2rem; color: #F0F6FC; margin-bottom: 10px; font-weight: 700; }
 .empty-state-text { color: var(--text-secondary); line-height: 1.85; }
-.area-card-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
-.area-count {
-  margin-top: 16px; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.1em;
-  color: #7F93A8; text-transform: uppercase;
-}
-.area-card-link:hover .area-count { color: var(--accent-primary); }

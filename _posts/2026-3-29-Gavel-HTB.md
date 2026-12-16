@@ -1,7 +1,8 @@
 ---
 title: "Gavel HTB — From PDO SQL Injection to RCE"
 date: 2026-3-29
-categories: [HTB, Web, Security]
+categories:
+  - HTB
 tags: [sqli, pdo, php, rce, hashcat, git-dumper, mysql, web, htb]
 image:
   path: /assets/gavel/cover.png

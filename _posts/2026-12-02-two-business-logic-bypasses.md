@@ -1,7 +1,8 @@
 ---
 title: "How Two API Logic Flaws Can Lead to Significant Revenue Leakage in SaaS Platforms"
 date: 2026-12-02
-categories: [Bug Bounty, Web, API Security, Business Logic]
+categories:
+  - Bug Bounty
 tags: [business-logic, api-security, subscription-bypass, feature-restriction, parameter-manipulation, authorization]
 image:
   path: /assets/saas-business-logic/cover.jpg

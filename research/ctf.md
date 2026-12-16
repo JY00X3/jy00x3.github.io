@@ -2,7 +2,7 @@
 layout: research_section
 title: "CTF"
 permalink: /research/ctf/
-description: "Capture The Flag challenge writeups and exploitation notes."
+description: "Capture-the-flag challenges, exploitation techniques, and technical writeups."
 filter_categories:
   - "CTF"
 ---

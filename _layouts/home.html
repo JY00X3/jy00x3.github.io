@@ -31,51 +31,39 @@ layout: default
   </div>
 </section>
 
-<section class="section section-alt" id="areas">
+<section class="section section-areas section-alt" id="research">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>FOCUS</span></p>
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Focus</span></p>
         <h2 class="section-title">Research Areas</h2>
-        <p class="section-lead">Core areas of offensive security research and technical analysis.</p>
+        <p class="section-lead">Primary topics explored across writeups and research notes.</p>
       </div>
     </div>
     <div class="areas-grid">
-      <a class="area-card area-card-link" href="{{ '/research/web-api-security/' | relative_url }}">
-        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M3 12h18M12 4c2.5 2.5 4 5 4 8s-1.5 5.5-4 8c-2.5-2.5-4-5-4-8s1.5-5.5 4-8Z"/></svg></div>
-        <h3 class="area-title">Web Application Security</h3>
-        <p class="area-desc">Real-world web flaws, logic weaknesses, and exploit paths across modern applications.</p>
-        <span class="area-count">Explore section</span>
-      </a>
-      <a class="area-card area-card-link" href="{{ '/research/mobile-security/' | relative_url }}">
-        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 17h4"/></svg></div>
-        <h3 class="area-title">Mobile Application Security</h3>
-        <p class="area-desc">Static and dynamic testing of mobile apps, insecure storage, and runtime behavior.</p>
-        <span class="area-count">Explore section</span>
-      </a>
-      <a class="area-card area-card-link" href="{{ '/research/mobile-security/' | relative_url }}">
-        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 8a4 4 0 1 1 8 0v1l1 2v2h-2l-1 1v3l-2 2-2-2v-3l-1-1H6v-2l1-2V8Z"/></svg></div>
-        <h3 class="area-title">Android Security</h3>
-        <p class="area-desc">Android reverse engineering, hooking, component abuse, and protection bypass research.</p>
-        <span class="area-count">Explore section</span>
-      </a>
-      <a class="area-card area-card-link" href="{{ '/research/web-api-security/' | relative_url }}">
-        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 7 4 12l4 5M16 7l4 5-4 5M13 6l-2 12"/></svg></div>
-        <h3 class="area-title">API Security</h3>
-        <p class="area-desc">API attack surface analysis, authorization testing, and backend trust boundary failures.</p>
-        <span class="area-count">Explore section</span>
-      </a>
-      <a class="area-card area-card-link" href="{{ '/research/web-api-security/' | relative_url }}">
-        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M12 14v2"/></svg></div>
-        <h3 class="area-title">Broken Access Control</h3>
-        <p class="area-desc">Privilege boundaries, IDOR patterns, and cross-tenant authorization weaknesses.</p>
-        <span class="area-count">Explore section</span>
-      </a>
       <a class="area-card area-card-link" href="{{ '/research/bug-bounty/' | relative_url }}">
-        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3 5 9h4l-1 6 7-8h-4l2-4H9Z"/></svg></div>
-        <h3 class="area-title">Business Logic Vulnerabilities</h3>
-        <p class="area-desc">Abusing flawed workflows, state assumptions, and trust models in real products.</p>
-        <span class="area-count">Explore section</span>
+        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg></div>
+        <h3 class="area-title">Bug Bounty</h3>
+        <p class="area-desc">Real-world vulnerability research, bug bounty reports, and authorization testing.</p>
+        <span class="area-count">{% assign c = 0 %}{% for p in site.posts %}{% if p.categories contains "Bug Bounty" %}{% assign c = c | plus: 1 %}{% endif %}{% endfor %}{{ c }} post{% if c != 1 %}s{% endif %}</span>
+      </a>
+      <a class="area-card area-card-link" href="{{ '/research/mobile-security/' | relative_url }}">
+        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 17h4"/></svg></div>
+        <h3 class="area-title">Mobile Security</h3>
+        <p class="area-desc">Android and iOS security research, reverse engineering, and mobile pentesting.</p>
+        <span class="area-count">{% assign c = 0 %}{% for p in site.posts %}{% if p.categories contains "Mobile Security" or p.categories contains "Mobile" or p.categories contains "Android" %}{% assign c = c | plus: 1 %}{% endif %}{% endfor %}{{ c }} post{% if c != 1 %}s{% endif %}</span>
+      </a>
+      <a class="area-card area-card-link" href="{{ '/research/htb/' | relative_url }}">
+        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="12" rx="2"/><path d="M8 20h8"/></svg></div>
+        <h3 class="area-title">HTB</h3>
+        <p class="area-desc">Hack The Box machines, labs, and penetration testing walkthroughs.</p>
+        <span class="area-count">{% assign c = 0 %}{% for p in site.posts %}{% if p.categories contains "HTB" or p.categories contains "HackTheBox" %}{% assign c = c | plus: 1 %}{% endif %}{% endfor %}{{ c }} post{% if c != 1 %}s{% endif %}</span>
+      </a>
+      <a class="area-card area-card-link" href="{{ '/research/ctf/' | relative_url }}">
+        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14M5 6h9l-1 3 4 1-1 3H5"/></svg></div>
+        <h3 class="area-title">CTF</h3>
+        <p class="area-desc">Capture-the-flag challenges, exploitation techniques, and technical writeups.</p>
+        <span class="area-count">{% assign c = 0 %}{% for p in site.posts %}{% if p.categories contains "CTF" %}{% assign c = c | plus: 1 %}{% endif %}{% endfor %}{{ c }} post{% if c != 1 %}s{% endif %}</span>
       </a>
     </div>
   </div>
@@ -143,17 +131,17 @@ layout: default
     <div class="about-block">
       <div class="about-main">
         <h3 class="about-title">Offensive security, documented.</h3>
-        <p class="about-text">jy00x3 is a personal offensive security research blog focused on practical vulnerability research across web, mobile, Android, and API targets.</p>
+        <p class="about-text">jy00x3 is a personal offensive security research blog focused on practical vulnerability research, mobile security, and hands-on lab writeups.</p>
         <p class="about-text">The goal is simple: document real findings clearly, explain the technical root cause, and show proof that stands up to scrutiny.</p>
         <p class="about-text" style="margin-top:20px;"><a class="btn btn-ghost btn-sm" href="{{ '/about/' | relative_url }}">About the author</a></p>
       </div>
       <div class="about-side">
-        <p class="footer-label">FOCUS AREAS</p>
+        <p class="footer-label">CATEGORIES</p>
         <ul class="about-list">
-          <li>Web application security</li>
-          <li>Mobile / Android research</li>
-          <li>API &amp; access control testing</li>
-          <li>Business logic analysis</li>
+          <li>Bug Bounty</li>
+          <li>Mobile Security</li>
+          <li>HTB</li>
+          <li>CTF</li>
         </ul>
       </div>
     </div>

@@ -1,13 +1,8 @@
 ---
-layout: research_section
-title: "Web & API Security"
+layout: default
+title: Redirecting
 permalink: /research/web-api-security/
-description: "Web application and API security research: access control, injection, logic flaws, and more."
-filter_categories:
-  - "Web"
-  - "API Security"
-  - "Web Security"
-filter_tags:
-  - "web"
-  - "api"
 ---
+<meta http-equiv="refresh" content="0; url={{ '/research/bug-bounty/' | relative_url }}">
+<link rel="canonical" href="{{ '/research/bug-bounty/' | absolute_url }}">
+<section class="page-content"><div class="wrap"><p>Redirecting to <a href="{{ '/research/bug-bounty/' | relative_url }}">/research/bug-bounty/</a>...</p></div></section>

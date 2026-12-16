@@ -1,7 +1,8 @@
 ---
 title: "Hack The Box: Forest Walkthrough"
 date: 2025-12-10
-categories: [HackTheBox, Active Directory, Windows]
+categories:
+  - HTB
 tags: [walkthrough, windows, active directory, easy, kerberos, asreproast, exchange, dcsync]
 image:
   path: /assets/forest/cover.png

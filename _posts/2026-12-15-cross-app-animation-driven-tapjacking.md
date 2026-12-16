@@ -1,7 +1,8 @@
 ---
 title: "Animation-Driven Tapjacking on Android: How a Custom Activity Transition Can Hijack User Intent"
 date: 2026-12-15
-categories: [Bug Bounty, Mobile, Android Security]
+categories:
+  - Bug Bounty
 tags: [tapjacking, ui-redressing, android, animation-abuse, activity-transition, permission-bypass, mobile-security]
 image:
   path: /assets/tapjacking/cover.png

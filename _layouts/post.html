@@ -4,14 +4,22 @@ layout: default
 {% assign words = content | strip_html | number_of_words %}
 {% assign minutes = words | divided_by: 220 | plus: 1 %}
 {% assign cat_label = page.categories | first | default: "Research" %}
+{% assign cat_slug = cat_label | slugify %}
+{% if cat_slug == "hackthebox" %}{% assign cat_slug = "htb" %}{% endif %}
+{% assign cat_url = '/research/' | append: cat_slug | append: '/' %}
 <article class="post-page">
   <section class="post-hero">
     <div class="wrap post-hero-inner">
-      <a class="back-link" href="{{ '/research/' | relative_url }}">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-5-5 5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Back to Research</span>
-      </a>
-      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>{{ cat_label | upcase }}</span></p>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="{{ '/' | relative_url }}">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <a href="{{ '/research/' | relative_url }}">Research</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <a href="{{ cat_url | relative_url }}">{{ cat_label }}</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span class="breadcrumb-current" aria-current="page">{{ page.title | truncate: 60 }}</span>
+      </nav>
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span><a class="eyebrow-link" href="{{ cat_url | relative_url }}">{{ cat_label | upcase }}</a></span></p>
       <h1 class="post-title">{{ page.title }}</h1>
       {% if page.description %}<p class="post-lead">{{ page.description }}</p>{% endif %}
       <div class="post-meta">

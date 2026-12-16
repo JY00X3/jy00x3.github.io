@@ -1,43 +1,26 @@
 ---
 layout: default
 ---
-<section class="hero">
+<section class="hero hero-compact">
   <div class="wrap hero-inner">
     <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>{{ site.title }} / RESEARCH</span></p>
     <h1 class="hero-title">Offensive Security<br><span class="hero-title-accent">Research.</span></h1>
-    <p class="hero-lead">Exploring application security, authorization flaws, mobile vulnerabilities, API security, and complex business logic weaknesses.</p>
+    <p class="hero-lead">Practical vulnerability research, mobile security analysis, and hands-on lab writeups ? documented with evidence and clear technical root cause.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#research">Explore Research <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="btn btn-ghost" href="#writeups">Latest Writeups</a>
+      <a class="btn btn-primary" href="#categories">Explore Research <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-ghost" href="#latest">Latest Writeups</a>
       {% if site.github.username %}<a class="btn btn-ghost" href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
-    </div>
-    <div class="hero-terminal" aria-hidden="true">
-      <span class="prompt">$</span><span class="cmd">jy00x3 --research --offensive-security</span><span class="cursor"></span>
-    </div>
-    <div class="hero-stats">
-      <div class="stat">
-        <span class="stat-num">{{ site.posts | size }}</span>
-        <span class="stat-label">RESEARCH NOTES</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num">{{ site.categories | size }}</span>
-        <span class="stat-label">FOCUS AREAS</span>
-      </div>
-      <div class="stat">
-        <span class="stat-num">100%</span>
-        <span class="stat-label">PROOF-DRIVEN</span>
-      </div>
     </div>
   </div>
 </section>
 
-<section class="section section-areas section-alt" id="research">
+<section class="section section-areas section-alt" id="categories">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Focus</span></p>
-        <h2 class="section-title">Research Areas</h2>
-        <p class="section-lead">Primary topics explored across writeups and research notes.</p>
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Research Categories</span></p>
+        <h2 class="section-title">Browse by focus area</h2>
+        <p class="section-lead">Four core areas of offensive security research and technical writeups.</p>
       </div>
     </div>
     <div class="areas-grid">
@@ -69,52 +52,41 @@ layout: default
   </div>
 </section>
 
-<section class="section" id="research">
+<section class="section" id="featured">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>FEATURED RESEARCH</span></p>
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Featured Research</span></p>
         <h2 class="section-title">Selected writeups</h2>
         <p class="section-lead">Technical findings and research notes, documented with evidence and reproduction steps.</p>
       </div>
-      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div class="section-head-actions">
         <p class="section-count"><span class="count-dot" aria-hidden="true"></span>{{ site.posts | size }} published</p>
-        <a class="btn btn-ghost btn-sm" href="{{ '/research/' | relative_url }}">All sections</a>
       </div>
     </div>
 
     <div class="card-grid">
-      {% for post in site.posts limit:6 %}
-        {% assign idx = forloop.rindex | prepend: '0' | slice: -2, 2 %}
-        {% include post-card.html post=post index=idx %}
+      {% for post in site.posts limit:3 %}
+        {% include post-card.html post=post %}
       {% endfor %}
     </div>
   </div>
 </section>
 
-<section class="section section-alt" id="writeups">
+<section class="section section-alt" id="latest">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>LATEST WRITEUPS</span></p>
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Latest Writeups</span></p>
         <h2 class="section-title">Recent research</h2>
-        <p class="section-lead">The latest published notes from the lab.</p>
+        <p class="section-lead">More recent notes from the lab.</p>
       </div>
       <a class="btn btn-ghost btn-sm" href="{{ '/archives/' | relative_url }}">View all</a>
     </div>
 
-    <div class="writeup-list">
-      {% for post in site.posts limit:8 %}
-      {% assign words = post.content | strip_html | number_of_words %}
-      {% assign minutes = words | divided_by: 220 | plus: 1 %}
-      <a class="writeup-row" href="{{ post.url | relative_url }}">
-        <div class="writeup-date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time></div>
-        <div class="writeup-main">
-          <h3 class="writeup-title">{{ post.title }}</h3>
-          <p class="writeup-excerpt">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 140 }}</p>
-        </div>
-        <div class="writeup-cat">{{ post.categories | first | default: "Research" }}</div>
-      </a>
+    <div class="card-grid">
+      {% for post in site.posts offset:3 limit:6 %}
+        {% include post-card.html post=post %}
       {% endfor %}
     </div>
   </div>
@@ -124,7 +96,7 @@ layout: default
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>ABOUT</span></p>
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>About</span></p>
         <h2 class="section-title">jy00x3</h2>
       </div>
     </div>
@@ -136,12 +108,12 @@ layout: default
         <p class="about-text" style="margin-top:20px;"><a class="btn btn-ghost btn-sm" href="{{ '/about/' | relative_url }}">About the author</a></p>
       </div>
       <div class="about-side">
-        <p class="footer-label">CATEGORIES</p>
+        <p class="footer-label">Categories</p>
         <ul class="about-list">
-          <li>Bug Bounty</li>
-          <li>Mobile Security</li>
-          <li>HTB</li>
-          <li>CTF</li>
+          <li><a href="{{ '/research/bug-bounty/' | relative_url }}">Bug Bounty</a></li>
+          <li><a href="{{ '/research/mobile-security/' | relative_url }}">Mobile Security</a></li>
+          <li><a href="{{ '/research/htb/' | relative_url }}">HTB</a></li>
+          <li><a href="{{ '/research/ctf/' | relative_url }}">CTF</a></li>
         </ul>
       </div>
     </div>

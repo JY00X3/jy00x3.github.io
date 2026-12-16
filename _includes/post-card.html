@@ -6,41 +6,77 @@
 {% assign hay = cats | append: " " | append: tags %}
 {% assign primary = post.categories | first | default: "Research" %}
 {% if primary == "Bug Bounty" %}
-  {% assign cat_label = "BUG BOUNTY" %}
+  {% assign cat_label = "Bug Bounty" %}
+  {% assign cat_slug = "bug-bounty" %}
 {% elsif primary == "Mobile Security" %}
-  {% assign cat_label = "MOBILE SECURITY" %}
+  {% assign cat_label = "Mobile Security" %}
+  {% assign cat_slug = "mobile-security" %}
 {% elsif primary == "HTB" or primary == "HackTheBox" %}
   {% assign cat_label = "HTB" %}
+  {% assign cat_slug = "htb" %}
 {% elsif primary == "CTF" %}
   {% assign cat_label = "CTF" %}
+  {% assign cat_slug = "ctf" %}
 {% elsif hay contains "android" or hay contains "mobile" %}
-  {% assign cat_label = "MOBILE SECURITY" %}
+  {% assign cat_label = "Mobile Security" %}
+  {% assign cat_slug = "mobile-security" %}
 {% elsif hay contains "ctf" %}
   {% assign cat_label = "CTF" %}
+  {% assign cat_slug = "ctf" %}
 {% elsif hay contains "htb" or hay contains "hackthebox" %}
   {% assign cat_label = "HTB" %}
+  {% assign cat_slug = "htb" %}
 {% else %}
-  {% assign cat_label = primary | upcase %}
+  {% assign cat_label = primary %}
+  {% assign cat_slug = primary | slugify %}
 {% endif %}
+{% assign cover = post.image.path | default: post.image %}
+{% assign excerpt_text = post.description | default: post.excerpt | strip_html | strip_newlines | strip | truncate: 140 %}
 <a class="research-card" href="{{ post.url | relative_url }}">
-  <div class="card-top">
-    <span class="card-category">{{ cat_label }}</span>
-    {% if include.index %}<span class="card-index">#{{ include.index }}</span>{% endif %}
-  </div>
-  <h3 class="card-title">{{ post.title }}</h3>
-  <p class="card-desc">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 150 }}</p>
-  <div class="card-tags">
-    {% for tag in post.tags limit:3 %}
-    <span class="tag">{{ tag }}</span>
-    {% endfor %}
-    {% if post.tags.size == 0 %}
-      {% for c in post.categories limit:2 %}
-      <span class="tag">{{ c }}</span>
-      {% endfor %}
+  <div class="card-media{% unless cover %} card-media-fallback card-media-{{ cat_slug }}{% endunless %}">
+    {% if cover %}
+      <img class="card-media-img" src="{{ cover | relative_url }}" alt="{{ post.title | escape }} cover" loading="lazy" decoding="async">
+    {% else %}
+      <div class="card-media-placeholder" aria-hidden="true">
+        <div class="card-media-pattern"></div>
+        <div class="card-media-icon">
+          {% if cat_slug == "bug-bounty" %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+          {% elsif cat_slug == "mobile-security" %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 17h4"/></svg>
+          {% elsif cat_slug == "htb" %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="12" rx="2"/><path d="M8 20h8"/></svg>
+          {% elsif cat_slug == "ctf" %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14M5 6h9l-1 3 4 1-1 3H5"/></svg>
+          {% else %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7v5c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4Z"/></svg>
+          {% endif %}
+        </div>
+        <span class="card-media-label">{{ cat_label }}</span>
+      </div>
     {% endif %}
   </div>
-  <div class="card-footer">
-    <span class="card-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time><span class="meta-sep" aria-hidden="true">/</span>{{ minutes }} min read</span>
-    <span class="card-cta">Read Research <svg class="card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <div class="card-body">
+    <div class="card-top">
+      <span class="card-category">{{ cat_label }}</span>
+      <time class="card-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
+    </div>
+    <h3 class="card-title">{{ post.title }}</h3>
+    <p class="card-desc">{{ excerpt_text }}</p>
+    <div class="card-tags">
+      {% if post.tags and post.tags.size > 0 %}
+        {% for tag in post.tags limit:3 %}
+        <span class="tag">{{ tag }}</span>
+        {% endfor %}
+      {% elsif post.categories and post.categories.size > 0 %}
+        {% for c in post.categories limit:2 %}
+        <span class="tag">{{ c }}</span>
+        {% endfor %}
+      {% endif %}
+    </div>
+    <div class="card-footer">
+      <span class="card-meta">{{ minutes }} min read</span>
+      <span class="card-cta">Read article <svg class="card-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
   </div>
 </a>

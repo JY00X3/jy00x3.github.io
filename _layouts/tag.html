@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Tag</span></p>
+    <h1 class="page-title">{{ page.title }}</h1>
+    <p class="page-lead">{{ page.posts | size }} post{% if page.posts.size != 1 %}s{% endif %} tagged with this topic.</p>
+  </div>
+</section>
+<section class="page-content">
+  <div class="wrap">
+    <div class="card-grid">
+      {% for post in page.posts %}
+        {% assign idx = forloop.rindex | prepend: '0' | slice: -2, 2 %}
+        {% include post-card.html post=post index=idx %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

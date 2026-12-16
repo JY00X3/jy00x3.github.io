@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Archive</span></p>
+    <h1 class="page-title">All Research</h1>
+    <p class="page-lead">A chronological archive of published research and writeups.</p>
+  </div>
+</section>
+<section class="page-content">
+  <div class="wrap">
+    <div class="archive-list">
+      {% assign posts_by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+      {% for year in posts_by_year %}
+      <div class="archive-year">
+        <h2 class="archive-year-label">{{ year.name }}</h2>
+        <div class="archive-items">
+          {% for post in year.items %}
+          <a class="archive-item" href="{{ post.url | relative_url }}">
+            <time class="archive-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d" }}</time>
+            <span class="archive-title">{{ post.title }}</span>
+            <span class="archive-cat">{{ post.categories | first | default: "Research" }}</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,145 @@
+---
+layout: default
+---
+{% assign words = content | strip_html | number_of_words %}
+{% assign minutes = words | divided_by: 220 | plus: 1 %}
+{% assign cat_label = page.categories | first | default: "Research" %}
+<article class="post-page">
+  <section class="post-hero">
+    <div class="wrap post-hero-inner">
+      <a class="back-link" href="{{ '/#research' | relative_url }}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-5-5 5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Back to Research</span>
+      </a>
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>{{ cat_label | upcase }}</span></p>
+      <h1 class="post-title">{{ page.title }}</h1>
+      {% if page.description %}<p class="post-lead">{{ page.description }}</p>{% endif %}
+      <div class="post-meta">
+        <span class="post-meta-item"><span class="post-meta-key">Author</span> <span class="post-meta-val">{{ site.title }}</span></span>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span class="post-meta-item"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time></span>
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span class="post-meta-item">{{ minutes }} min read</span>
+        {% if page.categories and page.categories.size > 0 %}
+        <span class="meta-sep" aria-hidden="true">/</span>
+        <span class="post-meta-item">{{ page.categories | join: ", " }}</span>
+        {% endif %}
+      </div>
+      {% if page.tags and page.tags.size > 0 %}
+      <div class="post-tags">
+        {% for tag in page.tags %}
+        <a class="tag tag-link" href="{{ '/tags/' | append: tag | slugify | append: '/' | relative_url }}">{{ tag }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  {% assign cover = page.image.path | default: page.image %}
+  {% if cover %}
+  <div class="wrap post-cover-wrap">
+    <figure class="post-cover">
+      <img src="{{ cover | relative_url }}" alt="{{ page.title | escape }} cover image" loading="eager" decoding="async">
+    </figure>
+  </div>
+  {% endif %}
+
+  <section class="post-body-wrap">
+    <div class="wrap post-layout" data-toc-layout>
+      <aside class="post-toc" id="post-toc" aria-label="Table of contents">
+        <div class="post-toc-inner">
+          <div class="toc-header">
+            <p class="toc-title">On this page</p>
+            <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" data-toc-toggle>
+              <span class="toc-toggle-text">Show</span>
+            </button>
+          </div>
+          <nav class="toc-nav" aria-label="Table of contents">
+            <ul class="toc-list" id="toc-list" data-toc-list></ul>
+          </nav>
+        </div>
+      </aside>
+
+      <div class="post-main">
+        <div class="prose" id="post-content" data-prose>
+          {{ content }}
+        </div>
+
+        <footer class="post-footer">
+          <div class="post-footer-block">
+            <p class="footer-label">TAGS</p>
+            <div class="post-tags">
+              {% if page.tags and page.tags.size > 0 %}
+                {% for tag in page.tags %}
+                <a class="tag tag-link" href="{{ '/tags/' | append: tag | slugify | append: '/' | relative_url }}">{{ tag }}</a>
+                {% endfor %}
+              {% else %}
+                <span class="tag">research</span>
+              {% endif %}
+            </div>
+          </div>
+
+          {% assign related = "" | split: "" %}
+          {% for p in site.posts %}
+            {% if p.url != page.url %}
+              {% assign matched = false %}
+              {% for c in p.categories %}
+                {% if page.categories contains c %}{% assign matched = true %}{% endif %}
+              {% endfor %}
+              {% if matched %}{% assign related = related | push: p %}{% endif %}
+            {% endif %}
+          {% endfor %}
+          {% assign related = related | slice: 0, 2 %}
+          {% if related.size > 0 %}
+          <div class="post-footer-block">
+            <p class="footer-label">RELATED RESEARCH</p>
+            <div class="related-grid">
+              {% for rp in related %}
+              <a class="related-card" href="{{ rp.url | relative_url }}">
+                <span class="related-cat">{{ rp.categories | first | default: "Research" }}</span>
+                <span class="related-title">{{ rp.title }}</span>
+                <span class="related-meta"><time datetime="{{ rp.date | date_to_xmlschema }}">{{ rp.date | date: "%b %d, %Y" }}</time></span>
+              </a>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+          <nav class="post-nav" aria-label="Previous and next posts">
+            <div class="post-nav-item">
+              {% if page.previous.url %}
+              <a class="post-nav-link" href="{{ page.previous.url | relative_url }}">
+                <span class="post-nav-label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-5-5 5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Previous</span>
+                <span class="post-nav-title">{{ page.previous.title }}</span>
+              </a>
+              {% endif %}
+            </div>
+            <div class="post-nav-item post-nav-item-next">
+              {% if page.next.url %}
+              <a class="post-nav-link" href="{{ page.next.url | relative_url }}">
+                <span class="post-nav-label">Next <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="post-nav-title">{{ page.next.title }}</span>
+              </a>
+              {% endif %}
+            </div>
+          </nav>
+
+          <div class="post-end">
+            <div class="post-end-inner">
+              <div class="post-end-brand">
+                <span class="brand-mark small" aria-hidden="true"></span>
+                <span class="post-end-name">{{ site.title }}</span>
+                <span class="post-end-sep" aria-hidden="true">/</span>
+                <span class="post-end-tagline">{{ site.tagline }}</span>
+              </div>
+              <a class="back-link" href="{{ '/#research' | relative_url }}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-5-5 5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Back to Research</span>
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </section>
+</article>

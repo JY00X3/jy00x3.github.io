@@ -212,6 +212,7 @@ exclude:
   - LICENSE
   - purgecss.js
   - "*.config.js"
+  - templates
   - "package*.json"
 
 jekyll-archives:

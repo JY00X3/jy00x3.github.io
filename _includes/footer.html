@@ -1,0 +1,33 @@
+<footer class="site-footer" id="contact">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <div class="footer-wordmark"><span class="brand-mark small" aria-hidden="true"></span><span>{{ site.title }}</span></div>
+      <p class="footer-tagline">{{ site.tagline | upcase }}</p>
+      <p class="footer-copy">Offensive security research notes and writeups. Focused on web, mobile, Android, and API security.</p>
+      <p class="footer-note">&copy; {{ 'now' | date: '%Y' }} {{ site.title }}. Built with Jekyll.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <p class="footer-label">Navigation</p>
+        <ul class="footer-links">
+          <li><a href="{{ '/' | relative_url }}">Home</a></li>
+          <li><a href="{{ '/#research' | relative_url }}">Research</a></li>
+          <li><a href="{{ '/#writeups' | relative_url }}">Writeups</a></li>
+          <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-label">Contact</p>
+        <ul class="footer-links">
+          {% if site.github.username %}<li><a href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>{% endif %}
+          {% if site.social.email %}<li><a href="mailto:{{ site.social.email }}">Email</a></li>{% endif %}
+          {% if site.social.links %}
+            {% for link in site.social.links %}
+              {% if link contains 'linkedin.com' %}<li><a href="{{ link }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>{% endif %}
+            {% endfor %}
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>

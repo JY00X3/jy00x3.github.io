@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Index</span></p>
+    <h1 class="page-title">Categories</h1>
+    <p class="page-lead">Research organized by focus area.</p>
+  </div>
+</section>
+<section class="page-content">
+  <div class="wrap">
+    <div class="taxonomy-grid">
+      {% assign sorted_cats = site.categories | sort %}
+      {% for category in sorted_cats %}
+      <a class="taxonomy-card" href="{{ '/categories/' | append: category[0] | slugify | append: '/' | relative_url }}">
+        <span class="taxonomy-name">{{ category[0] }}</span>
+        <span class="taxonomy-count">{{ category[1].size }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

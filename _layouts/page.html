@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>{{ site.title }}</span></p>
+    <h1 class="page-title">{{ page.title | default: page.name | replace: ".md","" | replace: "-"," " | capitalize }}</h1>
+    {% if page.description %}<p class="page-lead">{{ page.description }}</p>{% endif %}
+  </div>
+</section>
+<section class="page-content">
+  <div class="wrap wrap-reading">
+    <div class="prose">
+      {{ content }}
+    </div>
+  </div>
+</section>

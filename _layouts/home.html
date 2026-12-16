@@ -1,144 +1,152 @@
-﻿---
-layout: null
-permalink: /
 ---
-<!doctype html>
-<html lang="{{ site.lang | default: 'en' }}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.title }} — {{ site.tagline }}</title>
-  <meta name="description" content="{{ site.description | strip_html | strip_newlines | truncate: 160 }}">
-  <meta property="og:site_name" content="{{ site.title }}">
-  <meta property="og:title" content="{{ site.title }} — {{ site.tagline }}">
-  <meta property="og:description" content="{{ site.description | strip_html | strip_newlines | truncate: 160 }}">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ page.url | absolute_url }}">
-  {% if site.avatar %}<meta property="og:image" content="{{ site.avatar | absolute_url }}">{% endif %}
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/jy00x3-home.css' | relative_url }}">
-  {% seo %}
-  <meta property="og:site_name" content="{{ site.title }}">
-</head>
-<body>
-  <div class="site-bg" aria-hidden="true">
-    <div class="bg-grid"></div>
-    <div class="bg-glow bg-glow-a"></div>
-    <div class="bg-glow bg-glow-b"></div>
+layout: default
+---
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>{{ site.title }} / RESEARCH</span></p>
+    <h1 class="hero-title">Offensive Security<br><span class="hero-title-accent">Research.</span></h1>
+    <p class="hero-lead">Exploring application security, authorization flaws, mobile vulnerabilities, API security, and complex business logic weaknesses.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#research">Explore Research <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-ghost" href="#writeups">Latest Writeups</a>
+      {% if site.github.username %}<a class="btn btn-ghost" href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+    </div>
+    <div class="hero-terminal" aria-hidden="true">
+      <span class="prompt">$</span><span class="cmd">jy00x3 --research --offensive-security</span><span class="cursor"></span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">{{ site.posts | size }}</span>
+        <span class="stat-label">RESEARCH NOTES</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">{{ site.categories | size }}</span>
+        <span class="stat-label">FOCUS AREAS</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">PROOF-DRIVEN</span>
+      </div>
+    </div>
   </div>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-wordmark">{{ site.title }}</span>
+</section>
+
+<section class="section section-alt" id="areas">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>FOCUS</span></p>
+        <h2 class="section-title">Research Areas</h2>
+        <p class="section-lead">Core areas of offensive security research and technical analysis.</p>
+      </div>
+    </div>
+    <div class="areas-grid">
+      <article class="area-card">
+        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M3 12h18M12 4c2.5 2.5 4 5 4 8s-1.5 5.5-4 8c-2.5-2.5-4-5-4-8s1.5-5.5 4-8Z"/></svg></div>
+        <h3 class="area-title">Web Application Security</h3>
+        <p class="area-desc">Real-world web flaws, logic weaknesses, and exploit paths across modern applications.</p>
+      </article>
+      <article class="area-card">
+        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 17h4"/></svg></div>
+        <h3 class="area-title">Mobile Application Security</h3>
+        <p class="area-desc">Static and dynamic testing of mobile apps, insecure storage, and runtime behavior.</p>
+      </article>
+      <article class="area-card">
+        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 8a4 4 0 1 1 8 0v1l1 2v2h-2l-1 1v3l-2 2-2-2v-3l-1-1H6v-2l1-2V8Z"/></svg></div>
+        <h3 class="area-title">Android Security</h3>
+        <p class="area-desc">Android reverse engineering, hooking, component abuse, and protection bypass research.</p>
+      </article>
+      <article class="area-card">
+        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 7 4 12l4 5M16 7l4 5-4 5M13 6l-2 12"/></svg></div>
+        <h3 class="area-title">API Security</h3>
+        <p class="area-desc">API attack surface analysis, authorization testing, and backend trust boundary failures.</p>
+      </article>
+      <article class="area-card">
+        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M12 14v2"/></svg></div>
+        <h3 class="area-title">Broken Access Control</h3>
+        <p class="area-desc">Privilege boundaries, IDOR patterns, and cross-tenant authorization weaknesses.</p>
+      </article>
+      <article class="area-card">
+        <div class="area-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3 5 9h4l-1 6 7-8h-4l2-4H9Z"/></svg></div>
+        <h3 class="area-title">Business Logic Vulnerabilities</h3>
+        <p class="area-desc">Abusing flawed workflows, state assumptions, and trust models in real products.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="research">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>FEATURED RESEARCH</span></p>
+        <h2 class="section-title">Selected writeups</h2>
+        <p class="section-lead">Technical findings and research notes, documented with evidence and reproduction steps.</p>
+      </div>
+      <p class="section-count"><span class="count-dot" aria-hidden="true"></span>{{ site.posts | size }} published</p>
+    </div>
+
+    <div class="card-grid">
+      {% for post in site.posts limit:6 %}
+        {% assign idx = forloop.rindex | prepend: '0' | slice: -2, 2 %}
+        {% include post-card.html post=post index=idx %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="writeups">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>LATEST WRITEUPS</span></p>
+        <h2 class="section-title">Recent research</h2>
+        <p class="section-lead">The latest published notes from the lab.</p>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="{{ '/archives/' | relative_url }}">View all</a>
+    </div>
+
+    <div class="writeup-list">
+      {% for post in site.posts limit:8 %}
+      {% assign words = post.content | strip_html | number_of_words %}
+      {% assign minutes = words | divided_by: 220 | plus: 1 %}
+      <a class="writeup-row" href="{{ post.url | relative_url }}">
+        <div class="writeup-date"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time></div>
+        <div class="writeup-main">
+          <h3 class="writeup-title">{{ post.title }}</h3>
+          <p class="writeup-excerpt">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 140 }}</p>
+        </div>
+        <div class="writeup-cat">{{ post.categories | first | default: "Research" }}</div>
       </a>
-      <nav class="site-nav" aria-label="Primary">
-        <a class="nav-link is-active" href="{{ '/' | relative_url }}">Research</a>
-        <a class="nav-link" href="{{ '/about/' | relative_url }}">About</a>
-        <a class="nav-link nav-link-gh" href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </nav>
+      {% endfor %}
     </div>
-  </header>
+  </div>
+</section>
 
-  <main class="site-main">
-    <section class="hero">
-      <div class="wrap hero-inner">
-        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>{{ site.tagline | upcase }}</span></p>
-        <h1 class="hero-title">Security research,<br><span class="hero-title-accent">documented.</span></h1>
-        <p class="hero-lead">Real-world vulnerability research across web, mobile, and API surfaces. Each writeup traces the full path &mdash; from surface mapping to proof.</p>
-        <div class="hero-stats">
-          <div class="stat">
-            <span class="stat-num">{{ site.posts | size }}</span>
-            <span class="stat-label">RESEARCH NOTES</span>
-          </div>
-          <div class="stat">
-            <span class="stat-num">{{ site.categories | size }}</span>
-            <span class="stat-label">FOCUS AREAS</span>
-          </div>
-          <div class="stat">
-            <span class="stat-num">100%</span>
-            <span class="stat-label">PROOF-DRIVEN</span>
-          </div>
-        </div>
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>ABOUT</span></p>
+        <h2 class="section-title">jy00x3</h2>
       </div>
-    </section>
-
-    <section class="research-section" id="research">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>RESEARCH</span></p>
-            <h2 class="section-title">Latest findings</h2>
-          </div>
-          <p class="section-count"><span class="count-dot" aria-hidden="true"></span>{{ site.posts | size }} published</p>
-        </div>
-
-        <div class="card-grid">
-          {% for post in site.posts %}
-          {% assign words = post.content | strip_html | number_of_words %}
-          {% assign minutes = words | divided_by: 220 | plus: 1 %}
-          {% assign cats = post.categories | join: " " | downcase %}
-          {% assign tags = post.tags | join: " " | downcase %}
-          {% assign hay = cats | append: " " | append: tags %}
-          {% if hay contains "android" or hay contains "mobile" %}
-            {% assign cat_label = "MOBILE SECURITY" %}
-          {% elsif hay contains "access control" or hay contains "idor" or hay contains "broken-access" or hay contains "broken access" %}
-            {% assign cat_label = "ACCESS CONTROL" %}
-          {% elsif hay contains "api" %}
-            {% assign cat_label = "API SECURITY" %}
-          {% elsif hay contains "business-logic" or hay contains "business logic" %}
-            {% assign cat_label = "BUSINESS LOGIC" %}
-          {% elsif hay contains "web" or hay contains "xss" or hay contains "sqli" or hay contains "ssrf" or hay contains "injection" %}
-            {% assign cat_label = "WEB SECURITY" %}
-          {% else %}
-            {% assign cat_label = post.categories | first | default: "RESEARCH" | upcase %}
-          {% endif %}
-          <a class="research-card" href="{{ post.url | relative_url }}">
-            <div class="card-top">
-              <span class="card-category">{{ cat_label }}</span>
-              <span class="card-index">#{{ forloop.rindex | prepend: '0' | slice: -2, 2 }}</span>
-            </div>
-            <h3 class="card-title">{{ post.title }}</h3>
-            <p class="card-desc">{{ post.excerpt | strip_html | strip_newlines | truncate: 150 }}</p>
-            <div class="card-tags">
-              {% for tag in post.tags limit:3 %}
-              <span class="tag">{{ tag }}</span>
-              {% endfor %}
-              {% if post.tags.size == 0 %}
-                {% for c in post.categories limit:2 %}
-                <span class="tag">{{ c }}</span>
-                {% endfor %}
-              {% endif %}
-            </div>
-            <div class="card-footer">
-              <span class="card-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time><span class="meta-sep" aria-hidden="true">/</span>{{ minutes }} min read</span>
-              <span class="card-cta">Read Research <svg class="card-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </div>
-          </a>
-          {% endfor %}
-        </div>
+    </div>
+    <div class="about-block">
+      <div class="about-main">
+        <h3 class="about-title">Offensive security, documented.</h3>
+        <p class="about-text">jy00x3 is a personal offensive security research blog focused on practical vulnerability research across web, mobile, Android, and API targets.</p>
+        <p class="about-text">The goal is simple: document real findings clearly, explain the technical root cause, and show proof that stands up to scrutiny.</p>
+        <p class="about-text" style="margin-top:20px;"><a class="btn btn-ghost btn-sm" href="{{ '/about/' | relative_url }}">About the author</a></p>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer" id="about">
-    <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <div class="footer-wordmark"><span class="brand-mark small" aria-hidden="true"></span><span>{{ site.title }}</span></div>
-        <p class="footer-tagline">{{ site.tagline | upcase }}</p>
-        <p class="footer-copy">Technical writeups on web, mobile, and API security. Proof-driven, no filler.</p>
-      </div>
-      <div class="footer-meta">
-        <p class="footer-label">CONTACT</p>
-        <ul class="footer-links">
-          <li><a href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener noreferrer">github.com/{{ site.github.username }}</a></li>
+      <div class="about-side">
+        <p class="footer-label">FOCUS AREAS</p>
+        <ul class="about-list">
+          <li>Web application security</li>
+          <li>Mobile / Android research</li>
+          <li>API &amp; access control testing</li>
+          <li>Business logic analysis</li>
         </ul>
-        <p class="footer-note">&copy; {{ 'now' | date: '%Y' }} {{ site.title }}. All findings published responsibly.</p>
       </div>
     </div>
-  </footer>
-</body>
-</html>
+  </div>
+</section>

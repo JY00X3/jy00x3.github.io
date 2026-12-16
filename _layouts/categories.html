@@ -13,7 +13,7 @@ layout: default
     <div class="taxonomy-grid">
       {% assign sorted_cats = site.categories | sort %}
       {% for category in sorted_cats %}
-      <a class="taxonomy-card" href="{{ '/categories/' | append: category[0] | slugify | append: '/' | relative_url }}">
+      <a class="taxonomy-card" href="{{ category[0] | slugify | prepend: '/categories/' | append: '/' | relative_url }}">
         <span class="taxonomy-name">{{ category[0] }}</span>
         <span class="taxonomy-count">{{ category[1].size }}</span>
       </a>

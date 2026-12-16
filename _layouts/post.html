@@ -28,7 +28,7 @@ layout: default
       {% if page.tags and page.tags.size > 0 %}
       <div class="post-tags">
         {% for tag in page.tags %}
-        <a class="tag tag-link" href="{{ '/tags/' | append: tag | slugify | append: '/' | relative_url }}">{{ tag }}</a>
+        <a class="tag tag-link" href="{{ tag | slugify | prepend: '/tags/' | append: '/' | relative_url }}">{{ tag }}</a>
         {% endfor %}
       </div>
       {% endif %}
@@ -71,7 +71,7 @@ layout: default
             <div class="post-tags">
               {% if page.tags and page.tags.size > 0 %}
                 {% for tag in page.tags %}
-                <a class="tag tag-link" href="{{ '/tags/' | append: tag | slugify | append: '/' | relative_url }}">{{ tag }}</a>
+                <a class="tag tag-link" href="{{ tag | slugify | prepend: '/tags/' | append: '/' | relative_url }}">{{ tag }}</a>
                 {% endfor %}
               {% else %}
                 <span class="tag">research</span>

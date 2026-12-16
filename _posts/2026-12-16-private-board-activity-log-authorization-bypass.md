@@ -16,6 +16,10 @@ The affected feature was the board activity log, the timeline that records chang
 
 This writeup documents how I confirmed the restriction, mapped the normal workflow, identified the missing authorization check, and validated the exposure. The affected platform, endpoints, identifiers, and response fields below are anonymized or simplified to protect the target and its users.
 
+![Platform documentation describing private board access restrictions](/assets/private_board_logs/1.png)
+
+*Platform documentation confirming that private boards are restricted to authorized members and that non-members should not have access to board data.*
+
 ![Private board access denied in the user interface](/assets/private_board_logs/2.png)
 
 *The application interface blocking a non-member viewer from accessing the private board.*
@@ -109,10 +113,6 @@ Accept: application/json
 This second request returned a small JSON object containing the number of new activity events for the board. It was a separate endpoint, but it exposed board-scoped information and needed the same authorization check.
 
 The important observation was what the requests did not contain: there was no indication in the client-side flow that the viewer had been granted board membership. The browser-side restriction appeared to be enforced before these requests were issued. That made the backend endpoints good candidates for a direct authorization test.
-
-![Anonymized activity-log request/response documentation](/assets/private_board_logs/1.png)
-
-*Anonymized documentation of the activity-log request and returned data (sensitive values redacted).*
 
 ## Identifying the Vulnerability
 
